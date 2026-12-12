@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La Barrita del Club</title>
+<meta name="claude:search" content="Menú online de La Barrita del Club: hamburguesas, hamburguesas especiales, lomitos y pizzas al molde. El cliente elige productos y versión, arma el carrito y envía el pedido por WhatsApp para delivery, take away o comer en la barrita. Estética nocturna negra y amarilla con fotos de producto, estilo carta de hamburguesería.">
+<link rel="icon" href="img/logo.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d0b09;--card:#18140f;--line:#2c251c;--ink:#fbf7ef;--mute:#b8ab97;--y:#f6c21c;--yd:#1a1300;--green:#1f5c3d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Montserrat,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-weight:900;line-height:1.05;margin:0}
+button,input,textarea,select{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--y);outline-offset:2px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 18px}
+html{scroll-padding-top:130px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:rgba(13,11,9,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .wrap{display:flex;align-items:center;gap:12px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);font-weight:900;font-size:17px;margin-right:auto}
+.brand img{width:44px;height:44px;border-radius:50%;background:#fff}
+.cartbtn{display:flex;align-items:center;gap:8px;background:var(--y);color:var(--yd);border:0;border-radius:999px;padding:0 18px;height:44px;font-weight:800}
+.cartbtn b{background:var(--yd);color:var(--y);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:13px;padding:0 6px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio"><img src="img/logo.jpg" alt="">La Barrita del Club</a>
+    <button class="cartbtn" id="openCart" aria-label="Ver pedido">Mi pedido <b id="count">0</b></button>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,#3a2a10 0%,#16110b 45%,var(--bg) 75%)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,rgba(246,194,28,.25) 0 3px,transparent 4px),radial-gradient(circle at 88% 12%,rgba(246,194,28,.35) 0 5px,transparent 7px),radial-gradient(circle at 70% 85%,rgba(246,194,28,.2) 0 4px,transparent 6px);filter:blur(2px)}
+.hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:44px;padding-bottom:44px}
+.hero h1{font-size:clamp(38px,6.4vw,72px);text-transform:uppercase;letter-spacing:-.01em}
+.hero h1 span{display:block;color:var(--y)}
+.hero p{color:var(--mute);font-size:17px;max-width:36ch;margin:18px 0 24px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid var(--line);background:#1a150f;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 24px;border-radius:14px;font-weight:800;text-decoration:none;border:0}
+.btn.y{background:var(--y);color:var(--yd)}
+.btn.o{border:2px solid var(--line);color:var(--ink);background:transparent}
+.heroimg{position:relative;aspect-ratio:1/0.95}
+.heroimg img{width:100%;height:100%;object-fit:cover;-webkit-mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%);mask:radial-gradient(ellipse 50% 50% at 50% 50%,#000 62%,transparent 100%)}
+.badge{position:absolute;right:4%;bottom:8%;background:var(--y);color:var(--yd);border-radius:50%;width:128px;height:128px;display:grid;place-items:center;text-align:center;font-weight:900;font-size:14px;line-height:1.1;transform:rotate(-8deg);box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.badge b{display:block;font-size:26px}
+@media(max-width:760px){.hero .wrap{grid-template-columns:1fr;padding-top:26px}.heroimg{order:-1;max-width:440px;margin:0 auto;width:100%}.badge{width:104px;height:104px;font-size:12px}.badge b{font-size:21px}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div>
+      <h1>Burgers, lomitos <span>y pizzas</span></h1>
+      <p>Elegí lo que querés, armá tu pedido acá y te llega directo a nuestro WhatsApp. Sin vueltas.</p>
+      <div class="chips"><span class="chip">Delivery</span><span class="chip">Take away</span><span class="chip">En la barrita</span></div>
+      <div class="cta">
+        <a class="btn y" href="#menu">Ver el menú</a>
+        <a class="btn o" id="waHero" href="#" target="_blank" rel="noopener">WhatsApp</a>
+      </div>
+    </div>
+    <div class="heroimg">
+      <img src="img/esp-verstappen.jpg" alt="Hamburguesa doble con cheddar, bacon y cebolla caramelizada">
+      <div class="badge"><div>Todo con<b>papas</b>fritas</div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tabs{position:sticky;top:64px;z-index:15;background:var(--bg);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:8px;overflow-x:auto;padding-top:10px;padding-bottom:10px;scrollbar-width:none}
+.tabs a{flex:none;text-decoration:none;color:var(--ink);font-weight:800;font-size:15px;padding:10px 18px;border-radius:999px;border:1px solid var(--line);min-height:44px;display:flex;align-items:center}
+.tabs a.on{background:var(--y);color:var(--yd);border-color:var(--y)}
+.cat{padding:44px 0 8px}
+.cat header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 16px;margin-bottom:20px}
+.cat h2{font-size:clamp(32px,4.5vw,46px);text-transform:uppercase}
+.cat header p{margin:0;color:var(--mute);font-weight:600}
+.pill{background:var(--y);color:var(--yd);font-weight:800;border-radius:8px;padding:3px 10px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.ph{aspect-ratio:16/10;background:#000;overflow:hidden}
+.ph img{width:100%;height:100%;object-fit:cover;-webkit-mask:linear-gradient(#0000,#000 14%,#000 86%,#0000);mask:linear-gradient(#0000,#000 14%,#000 86%,#0000)}
+.body{padding:16px 18px 18px;display:flex;flex-direction:column;gap:10px;flex:1}
+.body h3{font-size:20px;text-transform:uppercase}
+.body p{margin:0;color:var(--mute);font-size:15px;flex:1}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:#0f0c09;border-radius:12px;padding:4px}
+.seg button{border:0;background:transparent;border-radius:9px;min-height:44px;font-weight:700;font-size:13px;line-height:1.15;color:var(--mute)}
+.seg button b{display:block;font-size:14px;color:var(--ink)}
+.seg button.on{background:#2b2316;color:var(--ink);box-shadow:inset 0 0 0 2px var(--y)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.price{font-size:24px;font-weight:900;color:var(--y)}
+.add{background:var(--y);color:var(--yd);border:0;border-radius:12px;min-height:46px;padding:0 20px;font-weight:800}
+.add.ok{background:#2d7a4f;color:#fff}
+</style>
+<nav class="tabs" id="menu" aria-label="Categorías"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap" id="cats"></main>
+
+<style>
+.info{margin-top:56px;background:var(--y);color:var(--yd)}
+.info .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;padding-top:40px;padding-bottom:40px}
+.info h3{font-size:22px;margin-bottom:6px}
+.info p{margin:0;font-weight:600}
+.info a{color:var(--yd);font-weight:900;font-size:24px;text-decoration:none}
+footer{padding:36px 0 120px;color:var(--mute);font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:16px}
+footer img{width:84px;height:84px;border-radius:50%;background:#fff}
+</style>
+<section class="info">
+  <div class="wrap">
+    <div><h3>Cómo pedir</h3><p>Sumá productos, completá tus datos y tocá “Enviar por WhatsApp”. El mensaje te sale armado.</p></div>
+    <div><h3>Delivery o take away</h3><p>Te lo llevamos, lo pasás a buscar o lo comés en la barrita. El envío se coordina por WhatsApp.</p></div>
+    <div><h3>Pedidos al</h3><a id="waInfo" href="#" target="_blank" rel="noopener"></a></div>
+  </div>
+</section>
+<footer>
+  <div class="wrap">
+    <img src="img/logo.jpg" alt="Logo de La Barrita del Club">
+    <div><strong style="color:var(--ink)">La Barrita del Club</strong><br><span id="lugar"></span></div>
+  </div>
+</footer>
+
+<style>
+.float{position:fixed;left:50%;bottom:16px;transform:translateX(-50%) translateY(140%);z-index:25;transition:transform .25s;width:min(520px,calc(100% - 28px))}
+.float.show{transform:translateX(-50%)}
+.float button{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--y);color:var(--yd);border:0;border-radius:16px;min-height:58px;padding:0 20px;font-weight:900;font-size:16px;box-shadow:0 12px 30px rgba(0,0,0,.6)}
+.veil{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;opacity:0;pointer-events:none;transition:opacity .2s}
+.veil.show{opacity:1;pointer-events:auto}
+.sheet{position:fixed;top:0;right:0;bottom:0;width:min(460px,100%);background:#120f0b;border-left:1px solid var(--line);z-index:31;transform:translateX(100%);transition:transform .25s;display:flex;flex-direction:column}
+.sheet.show{transform:none}
+.sh{display:flex;align-items:center;justify-content:space-between;padding:16px 18px;border-bottom:1px solid var(--line)}
+.sh h2{font-size:24px}
+.x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;font-size:22px;line-height:1}
+.sb{overflow-y:auto;padding:12px 18px 18px;flex:1}
+.line{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.line img{width:56px;height:56px;border-radius:12px;object-fit:cover}
+.line strong{display:block;font-size:15px}
+.line small{color:var(--mute);font-size:13px}
+.qty{display:flex;align-items:center;gap:4px}
+.qty button{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#1d1812;font-weight:900;font-size:18px}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.empty{color:var(--mute);text-align:center;padding:40px 10px}
+.form{display:grid;gap:14px;margin-top:18px}
+.form label{display:grid;gap:6px;font-weight:700;font-size:14px}
+.form input,.form textarea{width:100%;background:#1b1611;border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:16px;min-height:48px}
+.opts{display:flex;flex-wrap:wrap;gap:6px}
+.opts button{border:1px solid var(--line);background:#1b1611;border-radius:999px;min-height:44px;padding:0 14px;font-weight:700;font-size:14px}
+.opts button.on{background:var(--y);color:var(--yd);border-color:var(--y)}
+.sf{border-top:1px solid var(--line);padding:14px 18px 18px;display:grid;gap:10px}
+.tot{display:flex;justify-content:space-between;font-weight:900;font-size:20px}
+.tot span:last-child{color:var(--y)}
+.send{background:#25d366;color:#05230f;text-decoration:none;text-align:center;border-radius:14px;min-height:54px;display:flex;align-items:center;justify-content:center;font-weight:900;font-size:16px}
+.send.off{opacity:.45;pointer-events:none}
+.hint{color:var(--mute);font-size:13px;text-align:center;margin:0}
+</style>
+<div class="float" id="float"><button id="openCart2"><span id="fcount"></span><span id="ftot"></span></button></div>
+<div class="veil" id="veil"></div>
+<aside class="sheet" id="sheet" aria-label="Tu pedido">
+  <div class="sh"><h2>Tu pedido</h2><button class="x" id="close" aria-label="Cerrar">×</button></div>
+  <div class="sb">
+    <div id="lines"></div>
+    <div class="form" id="form">
+      <label>Tu nombre<input id="nombre" autocomplete="name" placeholder="¿A nombre de quién?"></label>
+      <div><label style="margin-bottom:6px">¿Cómo lo querés?</label><div class="opts" id="entrega"></div></div>
+      <label id="dirWrap">Dirección<input id="dir" autocomplete="street-address" placeholder="Calle, número, lote o referencia"></label>
+      <div><label style="margin-bottom:6px">¿Cómo pagás?</label><div class="opts" id="pago"></div></div>
+      <label>Aclaraciones<textarea id="notas" rows="2" placeholder="Sin pepinos, bien cocida, etc."></textarea></label>
+    </div>
+  </div>
+  <div class="sf">
+    <div class="tot"><span>Total</span><span id="total">$0</span></div>
+    <a class="send off" id="send" href="#" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a>
+    <p class="hint" id="hint">Sumá al menos un producto</p>
+  </div>
+</aside>
+
+<script src="menu.js"></script>
+<script>
+{
+const C = window.CONFIG, M = window.MENU;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt = n => '$' + n.toLocaleString('es-AR');
+const KEY = 'barrita-pedido-v1';
+
+let cart = [], data = { entrega: C.entregas[0], pago: C.pagos[0], nombre: '', dir: '', notas: '' };
+try { const s = JSON.parse(localStorage.getItem(KEY)); if (s) { cart = s.cart || []; Object.assign(data, s.data || {}); } } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify({ cart, data })); } catch (e) {} };
+
+const pick = {};
+const find = (cid, iid) => { const c = M.find(x => x.id === cid); return c && { c, i: c.items.find(x => x.id === iid) }; };
+
+// Menú
+$('tabs').innerHTML = M.map((c, k) => `<a href="#${c.id}"${k ? '' : ' class="on"'}>${esc(c.titulo)}</a>`).join('');
+$('cats').innerHTML = M.map(c => `
+  <section class="cat" id="${c.id}">
+    <header><h2>${esc(c.titulo)}</h2>${c.nota ? `<p>${esc(c.nota)}</p>` : ''}</header>
+    <div class="grid">${c.items.map(i => {
+      const v = c.variantes;
+      return `<article class="card">
+        <div class="ph"><img src="${esc(i.img)}" alt="${esc(i.nombre)}" loading="lazy"></div>
+        <div class="body">
+          <h3>${esc(i.nombre)}</h3><p>${esc(i.desc)}</p>
+          ${v ? `<div class="seg" data-c="${c.id}" data-i="${i.id}">${v.map((x, k) => `<button data-k="${k}"${k ? '' : ' class="on"'}>${esc(x[0])}<b>${fmt(x[1])}</b></button>`).join('')}</div>` : ''}
+          <div class="row"><span class="price" id="p-${c.id}-${i.id}">${fmt(v ? v[0][1] : i.precio)}</span>
+          <button class="add" data-c="${c.id}" data-i="${i.id}">Agregar</button></div>
+        </div></article>`;
+    }).join('')}</div>
+  </section>`).join('');
+
+$('cats').addEventListener('click', e => {
+  const s = e.target.closest('.seg button');
+  if (s) {
+    const seg = s.parentNode, k = +s.dataset.k, f = find(seg.dataset.c, seg.dataset.i);
+    pick[seg.dataset.c + '/' + seg.dataset.i] = k;
+    seg.querySelectorAll('button').forEach(b => b.classList.toggle('on', b === s));
+    $('p-' + seg.dataset.c + '-' + seg.dataset.i).textContent = fmt(f.c.variantes[k][1]);
+    return;
+  }
+  const a = e.target.closest('.add');
+  if (!a) return;
+  const k = pick[a.dataset.c + '/' + a.dataset.i] || 0, f = find(a.dataset.c, a.dataset.i);
+  const v = f.c.variantes ? f.c.variantes[k][0] : '';
+  const ex = cart.find(l => l.c === a.dataset.c && l.i === a.dataset.i && l.v === v);
+  ex ? ex.q++ : cart.push({ c: a.dataset.c, i: a.dataset.i, v, q: 1 });
+  a.textContent = '¡Agregado!'; a.classList.add('ok');
+  setTimeout(() => { a.textContent = 'Agregar'; a.classList.remove('ok'); }, 900);
+  render();
+});
+
+// Precio de una línea (siempre desde el menú, así un cambio de precio se refleja)
+const lineInfo = l => {
+  const f = find(l.c, l.i); if (!f || !f.i) return null;
+  const vi = f.c.variantes ? f.c.variantes.find(x => x[0] === l.v) : null;
+  if (f.c.variantes && !vi) return null;
+  return { f, unit: vi ? vi[1] : f.i.precio, name: (f.c.id === 'lomitos' ? 'Lomito ' : f.c.id === 'pizzas' ? 'Pizza ' : '') + f.i.nombre };
+};
+
+const opts = (id, list, key) => {
+  $(id).innerHTML = list.map(x => `<button type="button" data-v="${esc(x)}" class="${data[key] === x ? 'on' : ''}">${esc(x)}</button>`).join('');
+  $(id).onclick = e => { const b = e.target.closest('button'); if (!b) return; data[key] = b.dataset.v; opts(id, list, key); render(); };
+};
+
+function render() {
+  cart = cart.filter(l => l.q > 0 && lineInfo(l));
+  const n = cart.reduce((s, l) => s + l.q, 0);
+  const tot = cart.reduce((s, l) => s + l.q * lineInfo(l).unit, 0);
+  $('count').textContent = n;
+  $('fcount').textContent = n + (n === 1 ? ' producto · Ver pedido' : ' productos · Ver pedido');
+  $('ftot').textContent = fmt(tot);
+  $('float').classList.toggle('show', n > 0 && !$('sheet').classList.contains('show'));
+  $('total').textContent = fmt(tot);
+  $('lines').innerHTML = n ? cart.map((l, k) => {
+    const x = lineInfo(l);
+    return `<div class="line"><img src="${esc(x.f.i.img)}" alt="">
+      <div><strong>${esc(x.name)}${l.v ? ' · ' + esc(l.v) : ''}</strong><small>${fmt(x.unit)} c/u · ${fmt(x.unit * l.q)}</small></div>
+      <div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><span>${l.q}</span><button data-k="${k}" data-d="1" aria-label="Sumar uno">+</button></div></div>`;
+  }).join('') : '<p class="empty">Todavía no agregaste nada.<br>Elegí algo rico del menú.</p>';
+  $('dirWrap').style.display = data.entrega === 'Delivery' ? '' : 'none';
+
+  const ok = n > 0 && data.nombre.trim() && (data.entrega !== 'Delivery' || data.dir.trim());
+  $('send').classList.toggle('off', !ok);
+  $('hint').textContent = !n ? 'Sumá al menos un producto' : !data.nombre.trim() ? 'Poné tu nombre para enviar' : !ok ? 'Falta la dirección para el delivery' : data.entrega === 'Delivery' ? 'El costo de envío se confirma por WhatsApp' : 'Te confirmamos el pedido por WhatsApp';
+  if (ok) {
+    const txt = [
+      `¡Hola! Quiero hacer un pedido 🍔`, ``,
+      ...cart.map(l => { const x = lineInfo(l); return `• ${l.q} x ${x.name}${l.v ? ' (' + l.v + ')' : ''} — ${fmt(x.unit * l.q)}`; }),
+      ``, `*Total: ${fmt(tot)}*`, ``,
+      `Nombre: ${data.nombre.trim()}`,
+      `Entrega: ${data.entrega}`,
+      ...(data.entrega === 'Delivery' ? [`Dirección: ${data.dir.trim()}`] : []),
+      `Pago: ${data.pago}`,
+      ...(data.notas.trim() ? [`Aclaraciones: ${data.notas.trim()}`] : [])
+    ].join('\n');
+    $('send').href = `https://wa.me/${C.whatsapp}?text=${encodeURIComponent(txt)}`;
+  } else $('send').href = '#';
+  save();
+}
+
+$('lines').addEventListener('click', e => {
+  const b = e.target.closest('.qty button'); if (!b) return;
+  cart[+b.dataset.k].q += +b.dataset.d; render();
+});
+['nombre', 'dir', 'notas'].forEach(k => { $(k).value = data[k]; $(k).addEventListener('input', () => { data[k] = $(k).value; render(); }); });
+opts('entrega', C.entregas, 'entrega');
+opts('pago', C.pagos, 'pago');
+
+const open = v => { $('sheet').classList.toggle('show', v); $('veil').classList.toggle('show', v); render(); };
+$('openCart').onclick = $('openCart2').onclick = () => open(true);
+$('close').onclick = $('veil').onclick = () => open(false);
+document.addEventListener('keydown', e => { if (e.key === 'Escape') open(false); });
+
+const wa = `https://wa.me/${C.whatsapp}`;
+$('waHero').href = wa; $('waInfo').href = wa; $('waInfo').textContent = C.whatsappVisible;
+$('lugar').textContent = C.lugar;
+
+// Pestaña activa según scroll
+const tabs = [...$('tabs').querySelectorAll('a')];
+const io = new IntersectionObserver(es => es.forEach(en => {
+  if (en.isIntersecting) tabs.forEach(t => {
+    const on = t.getAttribute('href') === '#' + en.target.id;
+    t.classList.toggle('on', on);
+    if (on) $('tabs').scrollTo({ left: t.offsetLeft - 18, behavior: 'smooth' });
+  });
+}), { rootMargin: '-45% 0px -50% 0px' });
+document.querySelectorAll('.cat').forEach(s => io.observe(s));
+
+render();
+}
+</script>
+</body>
+</html>
