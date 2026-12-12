@@ -40,6 +40,12 @@ html{scroll-padding-top:130px;scroll-behavior:smooth}
 </header>
 
 <style>
+.igband{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:linear-gradient(90deg,#833ab4,#e1306c 50%,#f77737);color:#fff;text-decoration:none;font-weight:800;font-size:15px;padding:11px 16px;text-align:center}
+.igband span{background:rgba(255,255,255,.2);border-radius:999px;padding:3px 12px}
+</style>
+<a class="igl igband" href="#" target="_blank" rel="noopener"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor"/></svg>Seguinos en Instagram <span class="ighandle"></span></a>
+
+<style>
 .hero{position:relative;overflow:hidden;background:radial-gradient(ellipse at 75% 40%,#3a2a10 0%,#16110b 45%,var(--bg) 75%)}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 12% 18%,rgba(246,194,28,.25) 0 3px,transparent 4px),radial-gradient(circle at 88% 12%,rgba(246,194,28,.35) 0 5px,transparent 7px),radial-gradient(circle at 70% 85%,rgba(246,194,28,.2) 0 4px,transparent 6px);filter:blur(2px)}
 .hero .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:28px;align-items:center;padding-top:44px;padding-bottom:44px}
@@ -305,6 +311,7 @@ const wa = `https://wa.me/${C.whatsapp}`;
 $('waHero').href = wa; $('waInfo').href = wa; $('waInfo').textContent = C.whatsappVisible;
 $('lugar').textContent = C.lugar;
 document.querySelectorAll('.igl').forEach(a => { a.href = 'https://www.instagram.com/' + C.instagram + '/'; if (a.classList.contains('igh')) a.textContent = '@' + C.instagram; });
+document.querySelectorAll('.ighandle').forEach(e => e.textContent = '@' + C.instagram);
 
 // Pestaña activa según scroll
 const tabs = [...$('tabs').querySelectorAll('a')];
