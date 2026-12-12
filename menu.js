@@ -10,6 +10,7 @@ window.CONFIG = {
   whatsapp: "5491165403491",          // con 549 adelante, sin espacios
   whatsappVisible: "11 6540-3491",
   lugar: "Club de Campo El Moro",
+  instagram: "barritadelclub",       // usuario, sin @
   pagos: ["Efectivo", "Transferencia", "Mercado Pago"],
   entregas: ["Delivery", "Take away", "Como en la barrita"]
 };
